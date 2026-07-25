@@ -29,7 +29,7 @@ export default function ProjectsAndAbout() {
 
   const tools = [
     { name: 'Git & GitHub', detail: 'Version Control' },
-    { name: 'Cursor / VS Code', detail: 'Development Environment' }
+    { name: 'Claude / VS Code', detail: 'Development Environment' }
   ];
 
   const rollingSkills = ["HTML5", "CSS3", "JavaScript", "React", "Tailwind", "Vite", "Git", "UI Design"];
@@ -103,7 +103,7 @@ export default function ProjectsAndAbout() {
       >
         <div>
           <span className="text-[0.7rem] font-mono text-portfolio-muted dark:text-portfolio-darker tracking-wider block mb-6">05 / BIO & STACK</span>
-          <p className="text-[1.1rem] leading-relaxed font-normal tracking-tight text-portfolio-card dark:text-[#e0e0e0]">I'm @riff7, a junior front-end developer at the beginning of the path. I make websites with HTML, CSS, JavaScript, Cursor and React while focusing on clean structure, useful interfaces, and steady progress. This site is a clean record of learning, taste, and consistency after high school.</p>
+          <p className="text-[1.1rem] leading-relaxed font-normal tracking-tight text-portfolio-card dark:text-[#e0e0e0]">I'm @riff7, a junior front-end developer at the beginning of the path. I make websites with HTML, CSS, JavaScript, Claude and React while focusing on clean structure, useful interfaces, and steady progress. This site is a clean record of learning, taste, and consistency after high school.</p>
         </div>
         
         <div className="flex flex-col">

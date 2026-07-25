@@ -6,7 +6,7 @@ const terminalLines = [
   "name: @riff7",
   "based: Gdynia, PL",
   "stage: After high school",
-  "tools: HTML / React / Cursor / Git"
+  "tools: HTML / React / Claude / Git"
 ];
 
 // --- SECURITY: ANTI-SPAM EMAIL OBFUSCATION ---

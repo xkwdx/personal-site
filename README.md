@@ -33,7 +33,7 @@ This project relies on a deeply muted, high-contrast monochrome system that hand
 
 ### Environment & Tools
 * **Git & GitHub:** Version control, safe branch tracking, and remote staging.
-* **Cursor / VS Code:** Daily code writing environment.
+* **Claude / VS Code:** Daily code writing environment.
 
 ## 📐 Project Structure
 
