@@ -1,36 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { MotionConfig } from 'framer-motion';
 import Header from './Header';
 import HeroGrid from './HeroGrid';
 import ProjectsAndAbout from './ProjectsAndAbout';
+import { useTheme } from '../utils/useTheme';
 
 export default function App() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('theme') || 'dark';
-    }
-    return 'dark';
-  });
-
-  useEffect(() => {
-    const root = window.document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
+  const { theme, toggleTheme } = useTheme();
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Header theme={theme} toggleTheme={toggleTheme} />
       <HeroGrid />
       <ProjectsAndAbout />
-    </>
+    </MotionConfig>
   );
 }

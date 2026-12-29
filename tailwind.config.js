@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  darkMode: 'class', // 👈 Add this line
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -18,8 +18,6 @@ module.exports = {
           darker: '#555555',
           border: '#222222',
           subtle: '#1a1a1a',
-          
-          // 👇 Add light mode variant alternatives here
           'light-bg': '#f9f9f9',
           'light-card': '#ffffff',
           'light-inner': '#f1f1f1',
@@ -33,4 +31,4 @@ module.exports = {
     },
   },
   plugins: [],
-}
+};

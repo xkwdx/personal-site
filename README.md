@@ -46,13 +46,18 @@ This project relies on a deeply muted, high-contrast monochrome system that hand
 ├── package-lock.json            # Locked node dependency state
 ├── README.md                    # Updated technical metadata
 └── src/
-    ├── assets/                  # Media storage (portrait.jpg)
+    ├── assets/                  # Media storage
+    │   ├── favicon.svg          # Favicon file
     │   ├── portrait.jpg         # Portrait file
+    │   ├── portrait-light.jpg   # Portrait file for light theme
     ├── components/              # Modular layout system
-    │   ├── main.jsx             # React initialization mount anchor
+    │   ├── Main.jsx             # React initialization mount anchor
     │   ├── App.jsx              # Interface loop and state manager
     │   ├── Header.jsx           # Navigation and dark/light switcher button
-    │   ├── HeroGrid.jsx         # Personal intro bento blocks (Cards 01 & 02)
+    │   ├── HeroGrid.jsx         # Personal intro bento blocks
     │   └── ProjectsAndAbout.jsx # Selected work feed, tool stack metrics & footer
-    └── styles/
-        └── style.css            # Tailwind injection layers
+    ├── styles/
+    │   └── style.css            # Tailwind injection layers
+    └── utils/
+        ├── helpers.js           # JavaScript code of email helper
+        └── useTheme.js          # JavaScript code of theme dark/light
