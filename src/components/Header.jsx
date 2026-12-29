@@ -10,6 +10,7 @@ const NAV_LINKS = [
 const navLinkClasses =
   'text-portfolio-muted text-[0.75rem] sm:text-[0.85rem] tracking-tight transition-colors duration-150 ease-in-out hover:text-portfolio-card dark:hover:text-portfolio-main focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-muted focus-visible:ring-offset-4 focus-visible:ring-offset-portfolio-light-bg dark:focus-visible:ring-offset-portfolio-bg rounded-sm';
 
+import faviconUrl from '../assets/favicon.svg';
 export default function Header({ theme, toggleTheme }) {
   return (
     <header className="flex items-center justify-between gap-3 pb-5 sm:pb-6 border-b border-portfolio-light-border dark:border-portfolio-border mb-[36px] sm:mb-[50px]">
@@ -19,7 +20,7 @@ export default function Header({ theme, toggleTheme }) {
         className="group inline-flex items-center gap-2 shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-muted focus-visible:ring-offset-4 focus-visible:ring-offset-portfolio-light-bg dark:focus-visible:ring-offset-portfolio-bg"
       >
         <img
-          src="src/assets/favicon.svg"
+          src={faviconUrl}
           alt=""
           width="28"
           height="28"

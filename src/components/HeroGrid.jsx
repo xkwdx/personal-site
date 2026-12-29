@@ -101,6 +101,8 @@ function MiniTypewriter({ text, delay = 0 }) {
   );
 }
 
+import portraitDark from '../assets/portrait.jpg';
+import portraitLight from '../assets/portrait-light.jpg';
 export default function HeroGrid() {
   const [time, setTime] = useState('');
   const [isCardTwoInView, setIsCardTwoInView] = useState(false);
@@ -215,12 +217,12 @@ export default function HeroGrid() {
 
           <div className="bg-portfolio-light-inner dark:bg-[#161616] border border-portfolio-light-border dark:border-portfolio-border rounded-lg max-w-[380px] w-full aspect-square overflow-hidden my-8 mx-auto">
             <img
-              src="/src/assets/portrait.jpg"
+              src={portraitDark}
               alt="Profile picture"
               className="hidden dark:block w-full h-full object-cover grayscale contrast-125"
             />
             <img
-              src="/src/assets/portrait-light.jpg"
+              src={portraitLight}
               alt="Profile picture"
               className="block dark:hidden w-full h-full object-cover grayscale contrast-125"
             />

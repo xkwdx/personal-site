@@ -1,26 +1,30 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="src/assets/favicon.svg" type="image/svg+xml">
-    <meta name="color-scheme" content="dark light">
-    <title>They call me, @riff7</title>
-    <script>
-      (function () {
-        try {
-          var theme = localStorage.getItem('theme') || 'dark';
-          if (theme === 'dark') {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
-</head>
-<body class="bg-portfolio-light-bg dark:bg-portfolio-bg text-portfolio-darker dark:text-portfolio-main font-sans antialiased p-[24px_16px] sm:p-[40px_20px] flex justify-center leading-normal transition-colors duration-200 overflow-x-hidden">
-    
-    <div id="root" class="w-full max-w-[1100px]"></div>
 
-    <script type="module" src="/src/components/Main.jsx"></script>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml">
+  <meta name="color-scheme" content="dark light">
+  <title>They call me, @riff7</title>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('theme') || 'dark';
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { }
+    })();
+  </script>
+</head>
+
+<body
+  class="bg-portfolio-light-bg dark:bg-portfolio-bg text-portfolio-darker dark:text-portfolio-main font-sans antialiased p-[24px_16px] sm:p-[40px_20px] flex justify-center leading-normal transition-colors duration-200 overflow-x-hidden">
+
+  <div id="root" class="w-full max-w-[1100px]"></div>
+
+  <script type="module" src="/src/components/Main.jsx"></script>
 </body>
+
 </html>
