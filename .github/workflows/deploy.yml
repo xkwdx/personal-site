@@ -23,6 +23,9 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run build
+        env:
+          VITE_EMAIL_USER: ${{ secrets.VITE_EMAIL_USER }}
+          VITE_EMAIL_DOMAIN: ${{ secrets.VITE_EMAIL_DOMAIN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

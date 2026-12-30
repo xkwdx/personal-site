@@ -210,21 +210,21 @@ export default function HeroGrid() {
         whileHover={{ y: -2, transition: { duration: 0.2 } }}
         className="bg-portfolio-light-card dark:bg-portfolio-card border border-portfolio-light-border dark:border-portfolio-border rounded-xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200"
       >
-        <div className="w-full">
+        <div className="w-full flex-1 flex flex-col">
           <span className="text-[0.7rem] uppercase tracking-wider font-medium text-portfolio-muted dark:text-portfolio-darker block mb-6">01 / Personal Index</span>
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tighter mb-4">They call me, @riff7</h1>
           <p className="text-portfolio-muted dark:text-portfolio-light-border text-[0.95rem] font-normal tracking-tight leading-relaxed">Junior front-end learner after high school. Serious about fundamentals, quiet interfaces, and getting better in public.</p>
 
-          <div className="bg-portfolio-light-inner dark:bg-[#161616] border border-portfolio-light-border dark:border-portfolio-border rounded-lg max-w-[380px] w-full aspect-square overflow-hidden my-8 mx-auto">
+          <div className="bg-portfolio-light-inner dark:bg-[#161616] border border-portfolio-light-border dark:border-portfolio-border rounded-lg max-w-[380px] w-full aspect-square md:aspect-auto md:flex-1 md:min-h-[380px] relative overflow-hidden my-8 mx-auto">
             <img
               src={portraitDark}
               alt="Profile picture"
-              className="hidden dark:block w-full h-full object-cover grayscale contrast-125"
+              className="hidden dark:block absolute inset-0 w-full h-full object-cover grayscale contrast-125"
             />
             <img
               src={portraitLight}
               alt="Profile picture"
-              className="block dark:hidden w-full h-full object-cover grayscale contrast-125"
+              className="block dark:hidden absolute inset-0 w-full h-full object-cover grayscale contrast-125"
             />
           </div>
         </div>
@@ -300,6 +300,23 @@ export default function HeroGrid() {
               {isTagsCalibrated ? ORIG_CURRENTLY_TAGS : <motion.span>{scrambledTagsStr}</motion.span>}
             </div>
           </motion.div>
+          <div className="grid grid-cols-3 gap-3 mt-4">
+            {[
+              { label: 'GitHub ↗', href: 'https://github.com/xkwdx' },
+              { label: 'Projects ↓', href: '#projects' },
+              { label: 'Feedback ↓', href: '#feedback' }
+            ].map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.href.startsWith('http') ? '_blank' : undefined}
+                rel="noreferrer"
+                className={`text-center text-[0.75rem] font-mono py-3 rounded-lg bg-portfolio-light-inner dark:bg-portfolio-inner border border-portfolio-light-border dark:border-transparent ${metricBoxHoverClasses}`}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
         </div>
 
         <div className="mt-8 pt-6 border-t border-portfolio-light-border dark:border-portfolio-border" id="contact">

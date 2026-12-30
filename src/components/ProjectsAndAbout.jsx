@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { openSecureEmail } from '../utils/helpers';
 
@@ -6,6 +6,7 @@ import { openSecureEmail } from '../utils/helpers';
 const PROJECTS = [ // Live - Emerald | Ongoing - Sky | In progress - Amber
   {
     id: '01',
+    url: 'https://github.com/xkwdx/personal-site',
     title: 'Personal portfolio',
     desc: 'A restrained dark-mode layout study using five-column CSS grid logic, simple type hierarchy, and honest junior-level.',
     status: 'Live',
@@ -20,6 +21,7 @@ const PROJECTS = [ // Live - Emerald | Ongoing - Sky | In progress - Amber
   },
   {
     id: '03',
+    url: 'https://github.com/ra1ndropp/Relevantly',
     title: 'Relevantly',
     desc: "Ukrainian IT job aggregator with skill-based matching. Under development: prototype of website (front-end).",
     status: 'In progress',
@@ -33,7 +35,17 @@ const STATUS_COLORS = {
   'In progress': 'bg-amber-400'
 };
 
-const ROLLING_SKILLS = ["HTML5", "CSS3", "JavaScript", "React", "Tailwind", "Vite", "Git", "Claude Code", "UI Design"];
+const ROLLING_SKILLS = [
+  { name: "HTML5", url: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
+  { name: "CSS3", url: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
+  { name: "JavaScript", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
+  { name: "React", url: "https://react.dev/learn" },
+  { name: "Tailwind", url: "https://tailwindcss.com/docs" },
+  { name: "Vite", url: "https://vite.dev/guide/" },
+  { name: "Git", url: "https://git-scm.com/doc" },
+  { name: "Claude Code", url: "https://code.claude.com/docs/en/overview" },
+  { name: "UI Design", url: "https://web.dev/learn/design" }
+];
 
 const WORKING_PRINCIPLES = [
   {
@@ -63,6 +75,29 @@ const fadeInUpRow = {
 };
 
 export default function ProjectsAndAbout() {
+
+  const [feedback, setFeedback] = useState(null);
+
+  useEffect(() => {
+    fetch('https://api.github.com/repos/xkwdx/feedback/issues?labels=approved&state=all&per_page=1')
+      .then((res) => (res.ok ? res.json() : []))
+      .then((issues) => setFeedback(issues[0] ?? null))
+      .catch(() => { });
+  }, []);
+
+  const feedbackText = feedback?.body
+    ?.split('\n')
+    .map((line) =>
+      line
+        .trim()
+        .replace(/^\*\*[^*]+\*\*\s*(\(e\.g\.[^)]*\))?/, '')
+        .replace(/^(Project|What worked well|What could be improved \/ Bug found|Screenshot or link \(optional\)):\s*/i, '')
+        .replace(/^[-*]\s*/, '')
+        .trim()
+    )
+    .filter((line) => line && !/^(none|n\/a)$/i.test(line))
+    .join('\n');
+
   return (
     <>
       {/* About Section */}
@@ -137,14 +172,25 @@ export default function ProjectsAndAbout() {
               key={project.id}
               variants={fadeInUpRow}
               whileHover={{ x: 6, transition: { duration: 0.2, ease: "easeOut" } }}
-              className="grid grid-cols-1 sm:grid-cols-[0.5fr_2fr_3fr] gap-2 sm:gap-0 p-[24px_0] border-t border-portfolio-light-border dark:border-portfolio-border last:border-b text-[0.9rem]"
+              className="relative grid grid-cols-1 sm:grid-cols-[0.5fr_2fr_3fr] gap-2 sm:gap-0 p-[24px_0] border-t border-portfolio-light-border dark:border-portfolio-border last:border-b text-[0.9rem]"
             >
               <div className="font-mono text-portfolio-muted dark:text-portfolio-darker text-[0.75rem] pt-0.5">
                 {project.id}
               </div>
               <div>
                 <h4 className="font-medium tracking-tight text-portfolio-card dark:text-portfolio-main">
-                  {project.title}
+                  {project.url ? (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="after:absolute after:inset-0 hover:underline underline-offset-4"
+                    >
+                      {project.title} ↗
+                    </a>
+                  ) : (
+                    project.title
+                  )}
                 </h4>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-3 font-mono text-[0.65rem] uppercase tracking-wider text-portfolio-muted dark:text-portfolio-darker">
                   <span className="inline-flex items-center gap-1.5">
@@ -181,8 +227,17 @@ export default function ProjectsAndAbout() {
           {[0, 1].map((group) => (
             <div key={group} className="flex shrink-0 gap-12 pr-12">
               {ROLLING_SKILLS.map((skill) => (
-                <span key={`${group}-${skill}`} className="flex items-center gap-4">
-                  {skill} <span className="opacity-30">•</span>
+                <span key={`${group}-${skill.name}`} className="flex items-center gap-4">
+                  <a
+                    href={skill.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    tabIndex={group === 1 ? -1 : 0}
+                    className="hover:text-portfolio-card dark:hover:text-portfolio-main hover:underline underline-offset-4 transition-colors"
+                  >
+                    {skill.name}
+                  </a>
+                  <span className="opacity-30">•</span>
                 </span>
               ))}
             </div>
@@ -212,12 +267,18 @@ export default function ProjectsAndAbout() {
             “
           </span>
           <div>
-            <p className="text-[0.9rem] leading-relaxed text-portfolio-card dark:text-portfolio-main">
-              This space is reserved for real feedback—not placeholder praise.
+            <p className="text-[0.9rem] leading-relaxed whitespace-pre-line text-portfolio-card dark:text-portfolio-main line-clamp-5 break-words">
+              {feedbackText || 'This space is reserved for real feedback—not placeholder praise.'}
             </p>
+            {feedbackText && (
+              <a href={feedback.html_url} target="_blank" rel="noreferrer" className="block mt-2 text-[0.75rem] text-portfolio-muted">
+                — @{feedback.user.login}
+              </a>
+            )}
             <a
-              href="#"
-              onClick={openSecureEmail}
+              href="https://github.com/xkwdx/feedback/issues/new?template=feedback.md"
+              target="_blank"
+              rel="noreferrer"
               className="group inline-flex items-center gap-2 mt-5 text-[0.85rem] font-medium text-portfolio-muted hover:text-portfolio-card dark:hover:text-portfolio-main transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-muted rounded-sm"
             >
               Leave feedback <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
